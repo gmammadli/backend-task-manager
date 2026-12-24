@@ -8,7 +8,6 @@ $dir      = (string)($filters['dir'] ?? 'asc');
 
 $tasks = Task::search($filters, $sort, $dir, $archived);
 
-/** Защита от CSV-инъекции: формулы Excel не должны выполняться. */
 function csv_safe(?string $v): string
 {
     $v = (string)$v;

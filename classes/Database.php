@@ -1,7 +1,5 @@
 <?php
-/**
- * Единая точка подключения к MySQL через PDO (паттерн Singleton).
- */
+
 class Database
 {
     private static ?PDO $pdo = null;

@@ -97,20 +97,18 @@ INSERT INTO `task_tag` VALUES
 (3, 4),(3, 2),
 (4, 5),(4, 7),
 (5, 6),(5, 3);
--- Новые поля задачи
+
 ALTER TABLE task
   MODIFY createdAtTask DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   ADD COLUMN updatedAtTask DATETIME NULL AFTER createdAtTask,
   ADD COLUMN completionTask TINYINT UNSIGNED NOT NULL DEFAULT 0 AFTER updatedAtTask,
   ADD COLUMN isArchived TINYINT(1) NOT NULL DEFAULT 0 AFTER completionTask;
 
--- Внешние ключи (целостность данных)
 ALTER TABLE task
   ADD CONSTRAINT fk_task_priority FOREIGN KEY (idPriority) REFERENCES priority(idPriority),
   ADD CONSTRAINT fk_task_category FOREIGN KEY (idCategory) REFERENCES category(idCategory),
   ADD CONSTRAINT fk_task_status   FOREIGN KEY (idStatus)   REFERENCES status(idStatus);
 
--- Связь many-to-many: первичный ключ + внешние ключи + каскадное удаление
 ALTER TABLE task_tag
   DROP INDEX idTask,
   DROP INDEX idTag,
@@ -118,10 +116,8 @@ ALTER TABLE task_tag
   ADD CONSTRAINT fk_tt_task FOREIGN KEY (idTask) REFERENCES task(idTask) ON DELETE CASCADE,
   ADD CONSTRAINT fk_tt_tag  FOREIGN KEY (idTag)  REFERENCES tag(idTag)  ON DELETE CASCADE;
 
--- Название статуса как в задании
 UPDATE status SET labelStatus = 'Pending' WHERE idStatus = 1;
 
--- Актуальные даты и прогресс для демо
 UPDATE task SET createdAtTask = NOW() - INTERVAL 10 DAY, updatedAtTask = NOW() - INTERVAL 2 DAY,
   dueDateTask = CURDATE() + INTERVAL 5 DAY,  completionTask = 50  WHERE idTask = 1;
 UPDATE task SET createdAtTask = NOW() - INTERVAL 8 DAY,  updatedAtTask = NOW() - INTERVAL 1 DAY,
@@ -157,7 +153,6 @@ SELECT t.idTask, g.idTag FROM (
 JOIN task t ON t.titleTask = p.ti
 JOIN tag  g ON g.labelTag  = p.tg;
 
--- Completion date and time for statistics
 ALTER TABLE task ADD COLUMN completedAtTask DATETIME NULL AFTER updatedAtTask;
 
 UPDATE task SET completedAtTask = COALESCE(updatedAtTask, createdAtTask)

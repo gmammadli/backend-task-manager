@@ -8,12 +8,10 @@ $(function () {
         setTimeout(function () { $t.fadeOut(300, function () { $t.remove(); }); }, 2200);
     }
 
-    // Подтверждение для форм с data-confirm (удаление)
     $('form[data-confirm]').on('submit', function (e) {
         if (!window.confirm($(this).data('confirm'))) { e.preventDefault(); }
     });
 
-    // Смена статуса прямо из таблицы
     $('.status-select').on('change', function () {
         var $sel = $(this);
         $sel.prop('disabled', true);
@@ -24,7 +22,6 @@ $(function () {
             data: { id: $sel.data('id'), status: $sel.val(), csrf: csrf }
         }).done(function (res) {
             toast(res.message);
-            // Перезагружаем, чтобы обновились карточки, прогресс и фильтры
             setTimeout(function () { window.location.reload(); }, 700);
         }).fail(function (xhr) {
             var msg = (xhr.responseJSON && xhr.responseJSON.message) || 'Request failed.';
@@ -34,20 +31,16 @@ $(function () {
     });
 });
 
-// Печать
 $(function () {
     $('#btnPrint').on('click', function () { window.print(); });
 });
 
-// Форма задачи: удобный ввод процента и даты
 $(function () {
-    // Процент: при клике всё число выделяется, поэтому новая цифра заменяет 0
     $('#completion').on('focus', function () {
         var el = this;
         setTimeout(function () { el.select(); }, 0);
     });
 
-    // Дата: обычное текстовое поле dd.mm.yyyy, точки ставятся автоматически
     var $due = $('#due_date');
     if (!$due.length) { return; }
 
@@ -61,7 +54,6 @@ $(function () {
     }
     $due.on('input', function () { this.value = maskDate(this.value); });
 
-    // Кнопка календаря (необязательна: дату можно просто напечатать)
     var picker = document.getElementById('duePicker');
     var $btn = $('#dueCalendarBtn').prop('hidden', false);
     $btn.on('click', function () {

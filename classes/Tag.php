@@ -18,7 +18,6 @@ class Tag extends Lookup
         return array_map(fn($r) => new Tag((int)$r['id'], $r['label']), $st->fetchAll());
     }
 
-    /** Находит тег по названию или создаёт новый. Возвращает его id. */
     public static function findOrCreate(string $label): int
     {
         $label = mb_strtolower(trim($label));
@@ -34,7 +33,6 @@ class Tag extends Lookup
         return (int)$pdo->lastInsertId();
     }
 
-    /** Превращает "exam, urgent,  exam" в уникальный массив ['exam','urgent']. */
     public static function parseInput(string $input): array
     {
         $parts = array_map(fn($p) => mb_strtolower(trim($p)), explode(',', $input));

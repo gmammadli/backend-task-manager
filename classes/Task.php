@@ -1,10 +1,7 @@
 <?php
-/**
- * Задача: чтение, фильтрация, создание, изменение, удаление, архив, теги.
- */
+
 class Task
 {
-    /** Белый список сортировки: ORDER BY нельзя параметризовать, поэтому только известные колонки. */
     public const SORTABLE = [
         'title'      => 't.titleTask',
         'category'   => 'c.labelCategory',
@@ -57,7 +54,6 @@ class Task
         );
     }
 
-    // ---------- Вспомогательные методы ----------
 
     public function isOverdue(): bool
     {
@@ -69,7 +65,6 @@ class Task
     public function priorityClass(): string { return strtolower($this->priorityLabel); }
     public function statusClass(): string   { return str_replace(' ', '-', strtolower($this->statusLabel)); }
 
-    // ---------- Чтение ----------
 
     public static function find(int $id): ?self
     {
@@ -80,10 +75,10 @@ class Task
     }
 
     /**
-     * Поиск с фильтрами. Ключи $f: q, priority, category, status, tag,
-     * date_from, date_to, overdue. Все значения идут через prepared statements.
-     * @return self[]
-     */
+    * Search with filters. The $f keys are: q, priority, category, status, tag,
+    * date_from, date_to, overdue. All values are handled using prepared statements.
+    * @return self[]
+    */
     public static function search(array $f = [], string $sort = 'due', string $dir = 'asc', bool $archived = false): array
     {
         $where  = ['t.isArchived = :arch'];
@@ -91,7 +86,6 @@ class Task
 
         $q = trim((string)($f['q'] ?? ''));
         if ($q !== '') {
-            // В emulate_prepares=false одно имя параметра нельзя использовать дважды
             $where[] = '(t.titleTask LIKE :q1 OR t.descriptionTask LIKE :q2
                          OR EXISTS (SELECT 1 FROM task_tag qx JOIN tag qy ON qy.idTag = qx.idTag
                                     WHERE qx.idTask = t.idTask AND qy.labelTag LIKE :q3))';
@@ -138,9 +132,7 @@ class Task
         return array_map([self::class, 'fromRow'], $st->fetchAll());
     }
 
-    // ---------- Валидация ----------
 
-    /** Превращает "25.12.2026" или "2026-12-25" в "2026-12-25". Неверная дата даёт null. */
     public static function parseDate(string $value): ?string
     {
         if (preg_match('/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/', $value, $m)) {
@@ -154,10 +146,10 @@ class Task
     }
 
     /**
-     * Проверяет и очищает данные формы.
-     * @param string $createdDate дата создания Y-m-d (для новой задачи сегодня)
-     * @return array{0:array,1:array} [ошибки, очищенные данные]
-     */
+    * Validates and sanitizes form data.
+    * @param string $createdDate creation date in Y-m-d format (today for a new task)
+    * @return array{0:array,1:array} [errors, sanitized data]
+    */
     public static function validate(array $in, string $createdDate): array
     {
         $errors = [];
@@ -176,7 +168,7 @@ class Task
 
         $due = trim((string)($in['due_date'] ?? ''));
         if ($due !== '') {
-            $iso = self::parseDate($due);          // принимает 25.12.2026 и 2026-12-25
+            $iso = self::parseDate($due);         
             if ($iso === null) {
                 $errors['due_date'] = 'Invalid date. Use dd.mm.yyyy.';
             } elseif ($iso < $createdDate) {
@@ -217,34 +209,31 @@ class Task
         ]];
     }
 
-    // ---------- Бизнес-правила ----------
-
     /**
-     * Согласует статус и процент выполнения.
-     * @param self|null $old задача до изменения (null при создании)
-     */
+    * Synchronizes the status and completion percentage.
+    * @param self|null $old task before the update (null when creating a new task)
+    */
     private static function applyRules(array $d, ?self $old): array
     {
         $wasDone = $old !== null && $old->idStatus === Status::COMPLETED;
         $isDone  = $d['idStatus'] === Status::COMPLETED;
 
         if ($isDone && !$wasDone) {
-            $d['completion'] = 100;                       // стала Completed, значит 100%
+            $d['completion'] = 100;                       
         } elseif ($isDone && $wasDone && $d['completion'] < 100) {
             $d['idStatus'] = $d['completion'] > 0 ? Status::IN_PROGRESS : Status::PENDING; // процент снизили
         } elseif (!$isDone && $wasDone && $d['completion'] === 100) {
-            $d['completion'] = 0;                         // задачу переоткрыли
+            $d['completion'] = 0;                         
         } elseif (!$isDone && $d['completion'] === 100) {
-            $d['idStatus'] = Status::COMPLETED;           // 100% значит Completed
+            $d['idStatus'] = Status::COMPLETED;           
         }
 
         if ($d['idStatus'] === Status::PENDING && $d['completion'] > 0) {
-            $d['idStatus'] = Status::IN_PROGRESS;         // начата работа
+            $d['idStatus'] = Status::IN_PROGRESS;         
         }
         return $d;
     }
 
-    // ---------- Запись ----------
 
     public static function create(array $d): int
     {
@@ -306,7 +295,6 @@ class Task
         }
     }
 
-    /** Быстрая смена статуса (из дашборда) с теми же бизнес-правилами. */
     public static function setStatus(int $id, int $idStatus): bool
     {
         $t = self::find($id);
@@ -335,7 +323,6 @@ class Task
         return $st->rowCount() > 0;
     }
 
-    /** Пересоздаёт связи many-to-many задачи с тегами. */
     private static function syncTags(PDO $pdo, int $idTask, array $labels): void
     {
         $pdo->prepare('DELETE FROM task_tag WHERE idTask = :id')->execute([':id' => $idTask]);

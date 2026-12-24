@@ -56,7 +56,6 @@ $(function () {
             }
         });
 
-        // Текстовое описание для скринридеров
         $('#txtStatus').text(summary(d.status));
         $('#txtPriority').text(summary(d.priority));
         $('#txtCategory').text(summary(d.category));

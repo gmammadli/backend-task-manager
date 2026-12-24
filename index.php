@@ -14,7 +14,6 @@ $statuses   = Status::all();
 $priorities = Priority::all();
 $categories = Category::all();
 
-/** Ссылка для сортировки по колонке. */
 function sort_link(string $key, string $label, array $filters, string $sort, string $dir): string
 {
     $newDir = ($sort === $key && $dir === 'asc') ? 'desc' : 'asc';

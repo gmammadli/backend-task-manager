@@ -11,7 +11,6 @@ if ($id > 0) {
     }
 }
 
-// Ошибки и введённые данные после неудачной отправки (из сессии)
 $errors = $_SESSION['errors'] ?? [];
 $old    = $_SESSION['old'] ?? null;
 unset($_SESSION['errors'], $_SESSION['old']);

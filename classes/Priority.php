@@ -6,7 +6,6 @@ class Priority extends Lookup
         return ['priority', 'idPriority', 'labelPriority'];
     }
 
-    /** CSS-класс для цветного бейджа: high / medium / low */
     public function cssClass(): string
     {
         return strtolower($this->label);

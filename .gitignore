@@ -12,4 +12,4 @@ Thumbs.db
 .idea/
 
 # Temporary files
-*.logFiles
+*.log

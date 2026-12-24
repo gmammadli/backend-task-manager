@@ -1,11 +1,7 @@
 <?php
-/**
- * Отчёты для страницы статистики. Все расчёты в SQL (агрегатные функции).
- * Фильтры: date_from, date_to (по дате создания), category, priority, status.
- */
+
 class Report
 {
-    /** Белый список измерений: [таблица, колонка id, колонка названия]. */
     private const DIMENSIONS = [
         'status'   => ['status',   'idStatus',   'labelStatus'],
         'priority' => ['priority', 'idPriority', 'labelPriority'],
@@ -41,7 +37,6 @@ class Report
         return $st->fetchAll();
     }
 
-    /** Ключевые показатели. */
     public static function kpis(array $f): array
     {
         [$where, $p] = self::where($f);
@@ -56,13 +51,11 @@ class Report
              FROM task t WHERE $where", $p
         )[0];
         $r = array_map('intval', $r);
-        // отменённые задачи в процент выполнения не входят
         $counted = $r['total'] - $r['cancelled'];
         $r['rate'] = $counted > 0 ? (int)round($r['completed'] / $counted * 100) : 0;
         return $r;
     }
 
-    /** Распределение задач по статусу / приоритету / категории. */
     public static function distribution(string $dim, array $f): array
     {
         if (!isset(self::DIMENSIONS[$dim])) {
@@ -84,7 +77,6 @@ class Report
         ];
     }
 
-    /** Продуктивность по месяцам: создано и завершено задач. */
     public static function monthly(array $f): array
     {
         [$where, $p] = self::where($f);

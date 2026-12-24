@@ -13,7 +13,6 @@ if ($id > 0) {
     }
 }
 
-// Дата создания нужна для проверки "срок не раньше создания"
 $createdDate = $existing ? substr($existing->createdAt, 0, 10) : date('Y-m-d');
 
 [$errors, $clean] = Task::validate($_POST, $createdDate);
