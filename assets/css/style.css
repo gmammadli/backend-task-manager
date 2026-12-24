@@ -1,0 +1,640 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation buttons */
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #3a5a80;
+        }
+
+        .nav-btn.active {
+            background-color: #3a5a80;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form styles */
+        .form-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .task-form {
+            display: grid;
+            grid-gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a6fa5;
+        }
+
+        input, select, textarea {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4a6fa5;
+            box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.2);
+        }
+
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-gap: 1rem;
+        }
+
+        .btn-submit {
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            justify-self: start;
+        }
+
+        .btn-submit:hover {
+            background-color: #3a5a80;
+        }
+
+        /* Dashboard styles */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card h3 {
+            color: #4a6fa5;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-card .count {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .summary-card .count.high {
+            color: #d32f2f;
+        }
+
+        .summary-card .count.medium {
+            color: #ff8f00;
+        }
+
+        .summary-card .count.low {
+            color: #388e3c;
+        }
+
+        /* Filter controls */
+        .filter-controls {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #4a6fa5;
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-left: auto;
+        }
+
+        .btn-filter {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-filter:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-filter.active {
+            background-color: #4a6fa5;
+        }
+
+        /* Table styles */
+        .task-table-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .task-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .task-table th {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .task-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        .task-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .task-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .task-table tr.task-completed {
+            opacity: 0.7;
+            background-color: #f8f9fa;
+        }
+
+        .task-table tr.task-archived {
+            background-color: #f5f5f5;
+            color: #999;
+        }
+
+        .priority-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .priority-high {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+
+        .priority-medium {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+
+        .priority-low {
+            background-color: #e8f5e9;
+            color: #388e3c;
+        }
+
+        /* Status buttons */
+        .status-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            min-width: 120px;
+        }
+
+        .btn-status {
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #ddd;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .btn-status:hover:not(:disabled) {
+            background-color: #e2e6ea;
+        }
+
+        .btn-status.active {
+            background-color: #4a6fa5;
+            color: white;
+            border-color: #4a6fa5;
+            font-weight: 600;
+        }
+
+        .btn-status:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .status-not-started {
+            border-left: 3px solid #6c757d;
+        }
+
+        .status-in-progress {
+            border-left: 3px solid #17a2b8;
+        }
+
+        .status-completed {
+            border-left: 3px solid #28a745;
+        }
+
+        .status-on-hold {
+            border-left: 3px solid #ffc107;
+        }
+
+        .tags-cell {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            max-width: 200px;
+        }
+
+        .tag {
+            background-color: #f0f0f0;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .btn-delete {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .btn-delete:hover {
+            background-color: #c0392b;
+        }
+
+        .btn-archive {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+            white-space: nowrap;
+        }
+
+        .btn-archive:hover {
+            background-color: #5a6268;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #777;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .task-table {
+                font-size: 0.9rem;
+            }
+            
+            .task-table th,
+            .task-table td {
+                padding: 0.5rem;
+            }
+            
+            .filter-controls {
+                flex-direction: column;
+            }
+            
+            .filter-actions {
+                margin-left: 0;
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .status-buttons {
+                min-width: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container, .task-table-container {
+                padding: 1.5rem;
+            }
+            
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .task-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+/* ===== Дополнения для PHP-версии ===== */
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0; }
+a.nav-btn { text-decoration: none; }
+:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+
+.flash { padding: .9rem 1.2rem; border-radius: 6px; margin: 1rem 0; font-weight: 600; }
+.flash-success { background: #e6f6ec; color: #1e6b3a; border: 1px solid #b7e2c5; }
+.flash-error   { background: #fdeaea; color: #8f2020; border: 1px solid #f3bcbc; }
+
+.field-error { color: #c0392b; font-size: .9rem; margin-top: .3rem; }
+input.invalid, select.invalid, textarea.invalid { border-color: #c0392b; }
+
+.status-pending { background: #eef1f5; color: #4a5568; }
+.badge-overdue { background: #c0392b; color: #fff; padding: .15rem .5rem; border-radius: 10px; font-size: .75rem; margin-left: .4rem; }
+
+.progress { background: #e5e9f0; border-radius: 8px; height: 10px; width: 100%; min-width: 80px; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: #4a6fa5; }
+.progress-label { font-size: .8rem; color: #555; }
+
+.status-select { padding: .35rem .5rem; border-radius: 4px; border: 1px solid #ddd; }
+.toast { position: fixed; bottom: 20px; right: 20px; background: #333; color: #fff; padding: .8rem 1.2rem; border-radius: 6px; z-index: 200; }
+.btn-link { color: #4a6fa5; text-decoration: none; font-weight: 600; }
+.btn-link:hover { text-decoration: underline; }
+
+@media print {
+  header, .nav-buttons, .filter-controls, .btn-delete, .btn-archive, .btn-link, .no-print { display: none !important; }
+  body { background: #fff; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.summary-card .progress { margin-top: .5rem; }
+
+/* ===== Статистика ===== */
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+.chart-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.1); padding: 1.25rem; margin: 0; }
+.chart-card figcaption { font-weight: 600; color: #4a6fa5; margin-bottom: .75rem; }
+.chart-box { position: relative; height: 300px; }
+@media print { .chart-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; } }
+
+/* ===== Мобильная доработка ===== */
+.btn-archive, .btn-delete, .btn-filter, .btn-submit, .status-select { min-height: 40px; }
+@media (max-width: 600px) {
+    .filter-group { min-width: 100%; }
+    .filter-actions { margin-left: 0; width: 100%; flex-wrap: wrap; }
+    .chart-box { height: 240px; }
+    .summary-card { padding: 1rem; }
+    header h1 { font-size: 1.8rem; }
+    .task-table-container { padding: 1rem; }
+}
+
+/* ===== Исправления вида ===== */
+/* Заголовки колонок: ссылки сортировки видны на синем фоне */
+.task-table th a { color: #fff; text-decoration: none; font-weight: 600; }
+.task-table th a:hover, .task-table th a:focus-visible { text-decoration: underline; }
+
+/* Панель Export / Print */
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+
+/* Кнопки действий в строке таблицы */
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.row-actions form { margin: 0; display: inline-flex; }
+.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
+.task-table td { vertical-align: middle; }
+
+/* Кнопки в панелях фильтров */
+.filter-actions { gap: .75rem; flex-wrap: wrap; }
+
+/* Теги-ссылки выглядят как теги, а не как синие ссылки */
+a.tag { color: inherit; text-decoration: none; }
+a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
+.tags-cell { gap: .4rem; }
+
+/* ===== Исправления вида ===== */
+/* Заголовки колонок: ссылки сортировки видны на синем фоне */
+.task-table th a { color: #fff; text-decoration: none; font-weight: 600; }
+.task-table th a:hover, .task-table th a:focus-visible { text-decoration: underline; }
+
+/* Панель Export / Print */
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+
+/* Кнопки действий в строке таблицы */
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.row-actions form { margin: 0; display: inline-flex; }
+.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
+.task-table td { vertical-align: middle; }
+
+/* Кнопки в панелях фильтров */
+.filter-actions { gap: .75rem; flex-wrap: wrap; }
+
+/* Теги-ссылки выглядят как теги, а не как синие ссылки */
+a.tag { color: inherit; text-decoration: none; }
+a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
+.tags-cell { gap: .4rem; }
+
+/* ===== Исправления вида ===== */
+/* Заголовки колонок: ссылки сортировки видны на синем фоне */
+.task-table th a { color: #fff; text-decoration: none; font-weight: 600; }
+.task-table th a:hover, .task-table th a:focus-visible { text-decoration: underline; }
+
+/* Панель Export / Print */
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+
+/* Кнопки действий в строке таблицы */
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.row-actions form { margin: 0; display: inline-flex; }
+.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
+.task-table td { vertical-align: middle; }
+
+/* Кнопки в панелях фильтров */
+.filter-actions { gap: .75rem; flex-wrap: wrap; }
+
+/* Теги-ссылки выглядят как теги, а не как синие ссылки */
+a.tag { color: inherit; text-decoration: none; }
+a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
+.tags-cell { gap: .4rem; }
+
+/* ===== Строка "Tasks per status" и панель фильтров ===== */
+.status-line { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.25rem 0 1.5rem; }
+.status-line .tag { padding: .3rem .75rem; }
+
+.filter-controls { margin-top: 0; margin-bottom: 1.5rem; row-gap: 1rem; align-items: flex-end; }
+.filter-group label.filter-label { display: block; margin-bottom: .35rem; }
+.filter-group label[for="f-overdue"] { display: inline-flex; align-items: center; gap: .5rem; }
+.filter-group input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0; }

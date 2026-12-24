@@ -1,0 +1,15 @@
+# Configuration and secrets
+config/config.php
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.logFiles
