@@ -19,7 +19,7 @@ unset($_SESSION['errors'], $_SESSION['old']);
 $val = [
     'title'       => $task?->title ?? '',
     'description' => $task?->description ?? '',
-    'due_date'    => $task?->dueDate ?? '',
+    'due_date'    => $task?->dueDate ? fmt_date($task->dueDate) : '',   // dd.mm.yyyy
     'priority'    => (string)($task?->idPriority ?? ''),
     'category'    => (string)($task?->idCategory ?? ''),
     'status'      => (string)($task?->idStatus ?? Status::PENDING),
@@ -84,8 +84,15 @@ require __DIR__ . '/includes/header.php';
         <div class="form-row">
             <div class="form-group">
                 <label for="due_date">Due date</label>
-                <input type="date" id="due_date" name="due_date" value="<?= e($val['due_date']) ?>"
-                       <?= $task ? '' : 'min="' . e(date('Y-m-d')) . '"' ?><?= field_attrs($errors, 'due_date') ?>>
+                <div class="date-field">
+                    <input type="text" id="due_date" name="due_date" value="<?= e($val['due_date']) ?>"
+                           placeholder="dd.mm.yyyy" inputmode="numeric" maxlength="10" autocomplete="off"<?= field_attrs($errors, 'due_date') ?>>
+                    <button type="button" class="date-btn" id="dueCalendarBtn" aria-label="Choose due date from calendar" hidden>
+                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                    </button>
+                    <input type="date" id="duePicker" class="date-picker" tabindex="-1" aria-hidden="true"
+                           <?= $task ? '' : 'min="' . e(date('Y-m-d')) . '"' ?>>
+                </div>
                 <?= field_error($errors, 'due_date') ?>
             </div>
             <div class="form-group">

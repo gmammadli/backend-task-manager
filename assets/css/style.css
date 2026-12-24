@@ -1,4 +1,4 @@
-        * {
+* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -573,53 +573,7 @@ input.invalid, select.invalid, textarea.invalid { border-color: #c0392b; }
 .toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
 
 /* Кнопки действий в строке таблицы */
-.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.row-actions form { margin: 0; display: inline-flex; }
-.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
-.task-table td { vertical-align: middle; }
-
-/* Кнопки в панелях фильтров */
-.filter-actions { gap: .75rem; flex-wrap: wrap; }
-
-/* Теги-ссылки выглядят как теги, а не как синие ссылки */
-a.tag { color: inherit; text-decoration: none; }
-a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
-.tags-cell { gap: .4rem; }
-
-/* ===== Исправления вида ===== */
-/* Заголовки колонок: ссылки сортировки видны на синем фоне */
-.task-table th a { color: #fff; text-decoration: none; font-weight: 600; }
-.task-table th a:hover, .task-table th a:focus-visible { text-decoration: underline; }
-
-/* Панель Export / Print */
-.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
-
-/* Кнопки действий в строке таблицы */
-.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.row-actions form { margin: 0; display: inline-flex; }
-.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
-.task-table td { vertical-align: middle; }
-
-/* Кнопки в панелях фильтров */
-.filter-actions { gap: .75rem; flex-wrap: wrap; }
-
-/* Теги-ссылки выглядят как теги, а не как синие ссылки */
-a.tag { color: inherit; text-decoration: none; }
-a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
-.tags-cell { gap: .4rem; }
-
-/* ===== Исправления вида ===== */
-/* Заголовки колонок: ссылки сортировки видны на синем фоне */
-.task-table th a { color: #fff; text-decoration: none; font-weight: 600; }
-.task-table th a:hover, .task-table th a:focus-visible { text-decoration: underline; }
-
-/* Панель Export / Print */
-.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
-
-/* Кнопки действий в строке таблицы */
-.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.row-actions form { margin: 0; display: inline-flex; }
-.row-actions .btn-archive, .row-actions .btn-delete, .row-actions .btn-submit { margin: 0; }
+.row-actions .btn-submit { margin: 0; }
 .task-table td { vertical-align: middle; }
 
 /* Кнопки в панелях фильтров */
@@ -638,3 +592,47 @@ a.tag:hover, a.tag:focus-visible { background: #dbe4f3; }
 .filter-group label.filter-label { display: block; margin-bottom: .35rem; }
 .filter-group label[for="f-overdue"] { display: inline-flex; align-items: center; gap: .5rem; }
 .filter-group input[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0; }
+/* ===== Кнопки действий в таблице (Edit / Archive / Delete) ===== */
+.task-table td.actions-cell { white-space: nowrap; width: 1%; }
+.row-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: .5rem; }
+.row-actions form { margin: 0; display: inline-flex; }
+.row-actions .btn-edit,
+.row-actions .btn-archive,
+.row-actions .btn-delete {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    box-sizing: border-box; min-height: 36px; min-width: 84px; padding: .35rem .8rem;
+    margin: 0; font-size: .85rem; font-weight: 600; line-height: 1;
+    border-radius: 6px; text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.row-actions .btn-edit { background: #fff; color: #4a6fa5; border: 1px solid #4a6fa5; }
+.row-actions .btn-edit:hover, .row-actions .btn-edit:focus-visible { background: #eaf0f9; text-decoration: none; }
+.row-actions .btn-archive { border: 1px solid #6c757d; }
+.row-actions .btn-delete  { border: 1px solid #e74c3c; }
+/* На узких экранах кнопки идут столбиком, одинаковой ширины */
+@media (max-width: 768px) {
+    .task-table td.actions-cell { width: auto; min-width: 130px; }
+    .row-actions { flex-direction: column; align-items: stretch; gap: .4rem; }
+    .row-actions form { display: flex; }
+    .row-actions .btn-edit,
+    .row-actions .btn-archive,
+    .row-actions .btn-delete,
+    .row-actions .btn-restore { width: 100%; min-width: 0; }
+}
+.row-actions .btn-restore {
+    display: inline-flex; align-items: center; justify-content: center;
+    box-sizing: border-box; min-height: 36px; min-width: 84px; padding: .35rem .8rem; margin: 0;
+    font-size: .85rem; font-weight: 600; line-height: 1; border-radius: 6px; cursor: pointer;
+    background: #388e3c; color: #fff; border: 1px solid #388e3c;
+}
+.row-actions .btn-restore:hover { background: #2e7d32; }
+
+/* ===== Поле даты: текст dd.mm.yyyy + кнопка календаря ===== */
+.date-field { position: relative; display: flex; gap: .5rem; align-items: stretch; }
+.date-field input[type="text"] { flex: 1; min-width: 0; }
+.date-btn {
+    flex: none; width: 48px; border: 1px solid #ddd; border-radius: 4px; background: #fff;
+    color: #4a6fa5; font-size: 1.1rem; cursor: pointer;
+}
+.date-btn:hover, .date-btn:focus-visible { border-color: #4a6fa5; background: #eaf0f9; outline: none; }
+/* настоящий календарь браузера: невидимый, открывается кнопкой */
+.date-picker { position: absolute; right: 0; bottom: 0; width: 48px; height: 1px; opacity: 0; pointer-events: none; padding: 0; border: 0; }

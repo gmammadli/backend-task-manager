@@ -140,6 +140,19 @@ class Task
 
     // ---------- Валидация ----------
 
+    /** Превращает "25.12.2026" или "2026-12-25" в "2026-12-25". Неверная дата даёт null. */
+    public static function parseDate(string $value): ?string
+    {
+        if (preg_match('/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/', $value, $m)) {
+            [$d, $mo, $y] = [(int)$m[1], (int)$m[2], (int)$m[3]];
+        } elseif (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $value, $m)) {
+            [$y, $mo, $d] = [(int)$m[1], (int)$m[2], (int)$m[3]];
+        } else {
+            return null;
+        }
+        return checkdate($mo, $d, $y) ? sprintf('%04d-%02d-%02d', $y, $mo, $d) : null;
+    }
+
     /**
      * Проверяет и очищает данные формы.
      * @param string $createdDate дата создания Y-m-d (для новой задачи сегодня)
@@ -163,11 +176,13 @@ class Task
 
         $due = trim((string)($in['due_date'] ?? ''));
         if ($due !== '') {
-            $d = DateTime::createFromFormat('Y-m-d', $due);
-            if (!$d || $d->format('Y-m-d') !== $due) {
-                $errors['due_date'] = 'Invalid date.';
-            } elseif ($due < $createdDate) {
+            $iso = self::parseDate($due);          // принимает 25.12.2026 и 2026-12-25
+            if ($iso === null) {
+                $errors['due_date'] = 'Invalid date. Use dd.mm.yyyy.';
+            } elseif ($iso < $createdDate) {
                 $errors['due_date'] = 'Due date cannot be before the creation date.';
+            } else {
+                $due = $iso;
             }
         }
 

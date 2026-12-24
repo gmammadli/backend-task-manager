@@ -38,3 +38,39 @@ $(function () {
 $(function () {
     $('#btnPrint').on('click', function () { window.print(); });
 });
+
+// Форма задачи: удобный ввод процента и даты
+$(function () {
+    // Процент: при клике всё число выделяется, поэтому новая цифра заменяет 0
+    $('#completion').on('focus', function () {
+        var el = this;
+        setTimeout(function () { el.select(); }, 0);
+    });
+
+    // Дата: обычное текстовое поле dd.mm.yyyy, точки ставятся автоматически
+    var $due = $('#due_date');
+    if (!$due.length) { return; }
+
+    function maskDate(raw) {
+        var iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);          // вставили 2026-12-25
+        if (iso) { return iso[3] + '.' + iso[2] + '.' + iso[1]; }
+        var d = raw.replace(/\D/g, '').slice(0, 8);
+        if (d.length > 4) { return d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4); }
+        if (d.length > 2) { return d.slice(0, 2) + '.' + d.slice(2); }
+        return d;
+    }
+    $due.on('input', function () { this.value = maskDate(this.value); });
+
+    // Кнопка календаря (необязательна: дату можно просто напечатать)
+    var picker = document.getElementById('duePicker');
+    var $btn = $('#dueCalendarBtn').prop('hidden', false);
+    $btn.on('click', function () {
+        var m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec($due.val());
+        picker.value = m ? m[3] + '-' + m[2] + '-' + m[1] : '';
+        if (picker.showPicker) { picker.showPicker(); } else { picker.focus(); picker.click(); }
+    });
+    $(picker).on('change', function () {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(picker.value);
+        if (m) { $due.val(m[3] + '.' + m[2] + '.' + m[1]).trigger('focus'); }
+    });
+});

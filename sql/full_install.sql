@@ -1,3 +1,6 @@
+-- WARNING: This script deletes existing tables.
+-- Run it only on an empty database.
+
 DROP TABLE IF EXISTS `task_tag`;
 DROP TABLE IF EXISTS `task`;
 DROP TABLE IF EXISTS `priority`;

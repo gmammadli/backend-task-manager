@@ -57,12 +57,12 @@ require __DIR__ . '/includes/header.php';
                 <td><div class="tags-cell"><?php foreach ($t->tags as $tag): ?>
                     <span class="tag"><?= e($tag) ?></span>
                 <?php endforeach; ?></div></td>
-                <td><div class="row-actions">
+                <td class="actions-cell"><div class="row-actions">
                     <form method="post" action="actions/archive_task.php" style="display:inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="id" value="<?= $t->id ?>">
                         <input type="hidden" name="archive" value="0">
-                        <button type="submit" class="btn-submit" style="font-size:.9rem;padding:.5rem 1rem"
+                        <button type="submit" class="btn-restore"
                                 aria-label="Restore <?= e($t->title) ?>">Restore</button>
                     </form>
                     <form method="post" action="actions/delete_task.php" style="display:inline"

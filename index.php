@@ -165,8 +165,8 @@ require __DIR__ . '/includes/header.php';
                 <td><div class="tags-cell"><?php foreach ($t->tags as $tag): ?>
                     <a class="tag" href="index.php?tag=<?= e(urlencode($tag)) ?>"><?= e($tag) ?></a>
                 <?php endforeach; ?></div></td>
-                <td><div class="row-actions">
-                    <a class="btn-link" href="task_form.php?id=<?= $t->id ?>"><i class="fas fa-edit" aria-hidden="true"></i> Edit</a>
+                <td class="actions-cell"><div class="row-actions">
+                    <a class="btn-edit" href="task_form.php?id=<?= $t->id ?>" aria-label="Edit <?= e($t->title) ?>"><i class="fas fa-edit" aria-hidden="true"></i> Edit</a>
                     <form method="post" action="actions/archive_task.php" style="display:inline">
                         <?= csrf_field() ?>
                         <input type="hidden" name="id" value="<?= $t->id ?>">
